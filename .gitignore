@@ -1,0 +1,18 @@
+# Hugo build artifacts
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Secrets & local runtime data
+.env
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.exe
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

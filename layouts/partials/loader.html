@@ -1,0 +1,133 @@
+{{- if .Site.Params.preloader.enable -}}
+  <div id="loader" class="wl-loader">
+    <div class="loading-left-bg loading-bg wl-door-left"></div>
+    <div class="loading-right-bg loading-bg wl-door-right"></div>
+
+    <div class="spinner-box wl-spinner-box">
+      <!-- 双环引力轨道 + 奇点光核 -->
+      <div class="wl-orbit-wrap">
+        <svg class="wl-orbit-svg" viewBox="0 0 160 160" width="116" height="116">
+          <defs>
+            <radialGradient id="wlCoreGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff4d6" stop-opacity="1"/>
+              <stop offset="45%" stop-color="#ff8c32" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#ff8c32" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- 外环刻度轨道（顺时针） -->
+          <g class="wl-ring-outer">
+            <circle cx="80" cy="80" r="68" fill="none" stroke="#ff8c32" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="14 6 3 6"/>
+            <circle cx="80" cy="12" r="3" fill="#ff9f43"/>
+            <circle cx="80" cy="148" r="2.2" fill="#e04f5f"/>
+          </g>
+          <!-- 内环星轨（逆时针） -->
+          <g class="wl-ring-inner">
+            <circle cx="80" cy="80" r="48" fill="none" stroke="#3be8e0" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="28 10"/>
+            <circle cx="128" cy="80" r="2.8" fill="#3be8e0"/>
+          </g>
+          <!-- 斜向世界线椭圆轨 -->
+          <ellipse cx="80" cy="80" rx="64" ry="22" transform="rotate(-24 80 80)" fill="none" stroke="#e04f5f" stroke-opacity="0.45" stroke-width="1.2"/>
+          <ellipse cx="80" cy="80" rx="64" ry="22" transform="rotate(24 80 80)" fill="none" stroke="#ff8c32" stroke-opacity="0.35" stroke-width="1.2"/>
+          <!-- 中心奇点 -->
+          <circle cx="80" cy="80" r="14" fill="url(#wlCoreGlow)" class="wl-core-pulse"/>
+          <circle cx="80" cy="80" r="4" fill="#fff7e6"/>
+        </svg>
+      </div>
+
+      <!-- 6 位动态跳变辉光管变动率探测仪 -->
+      <div class="wl-nixie-panel" id="wl-nixie-panel" aria-label="Divergence Meter">
+        <span class="wl-tube">1</span>
+        <span class="wl-tube wl-dot">.</span>
+        <span class="wl-tube">0</span>
+        <span class="wl-tube">4</span>
+        <span class="wl-tube">8</span>
+        <span class="wl-tube">5</span>
+        <span class="wl-tube">9</span>
+        <span class="wl-tube">6</span>
+      </div>
+
+      <!-- 状态文案 + 迁越光束进度条 -->
+      <div class="loading-word wl-status-text" id="wl-status-text">WORLDLINE SHIFTING // 世界线迁越中...</div>
+      <div class="wl-progress-track">
+        <div class="wl-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var time = Date.now();
+      var loaderEl = document.getElementById('loader');
+      var tubes = document.querySelectorAll('#wl-nixie-panel .wl-tube:not(.wl-dot)');
+      var statusEl = document.getElementById('wl-status-text');
+      var targetDigits = ['1', '0', '4', '8', '5', '9', '6'];
+      var locked = false;
+
+      // 高频随机跳动辉光管数字，模拟世界线变动率探测仪
+      var scrambleTimer = setInterval(function () {
+        if (locked) return;
+        for (var i = 0; i < tubes.length; i++) {
+          tubes[i].textContent = i === 0
+            ? (Math.random() > 0.35 ? '0' : '1')
+            : Math.floor(Math.random() * 10);
+        }
+      }, 45);
+
+      window.startLoading = function () {
+        time = Date.now();
+        locked = false;
+        loaderEl.classList.remove('loading', 'wl-converged');
+        if (statusEl) statusEl.textContent = 'WORLDLINE SHIFTING // 世界线迁越中...';
+      };
+
+      window.hideLoader = function () {
+        if (locked) return;
+        locked = true;
+        clearInterval(scrambleTimer);
+        // 收束瞬间定格至 Steins;Gate 世界线 1.048596
+        for (var i = 0; i < tubes.length; i++) {
+          tubes[i].textContent = targetDigits[i];
+        }
+        loaderEl.classList.add('wl-converged');
+        if (statusEl) statusEl.textContent = 'STEINS;GATE REACHED // 1.048596%';
+        setTimeout(function () {
+          document.body.style.overflow = 'auto';
+          loaderEl.classList.add('loading');
+        }, 240);
+      };
+
+      window.endLoading = function () {
+        var elapsed = Date.now() - time;
+        var minShow = 480;
+        if (elapsed >= minShow) {
+          window.hideLoader();
+        } else {
+          setTimeout(window.hideLoader, minShow - elapsed);
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', window.endLoading);
+      window.addEventListener('load', window.endLoading);
+      // 兜底：最多 1.5s 必定放行，绝不卡死页面
+      setTimeout(window.hideLoader, 1500);
+      loaderEl.addEventListener('click', window.hideLoader);
+    })();
+  </script>
+{{- end -}}
+
+<div id="copy-tooltip"></div>
+<div id="lang-tooltip">
+  {{ i18n "multi_language.not_found" }}
+</div>
+<div id="heatmap-tooltip"></div>
+
+{{- if .Site.Params.service_worker.enable -}}
+  <div class="notification-wrapper">
+    <h1>{{ i18n "service_worker.title" }}</h1>
+    <p>{{ i18n "service_worker.content" }}</p>
+    <div class="notification-btn">
+      <button id="notification-update-btn">{{ i18n "service_worker.confirm" }}</button>
+      <button id="notification-close-btn">{{ i18n "service_worker.cancel" }}</button>
+    </div>
+  </div>
+{{- end -}}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 680" width="1920" height="680">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090c14"/>
+      <stop offset="50%" stop-color="#131728"/>
+      <stop offset="100%" stop-color="#1c1420"/>
+    </linearGradient>
+    <radialGradient id="glowAmber" cx="24%" cy="55%" r="42%">
+      <stop offset="0%" stop-color="#ff8c32" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ff8c32" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCrimson" cx="78%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#e04f5f" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#e04f5f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="54%" cy="80%" r="36%">
+      <stop offset="0%" stop-color="#3be8e0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#3be8e0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.2" fill="#ff8c32" fill-opacity="0.25"/>
+    </pattern>
+  </defs>
+
+  <rect width="1920" height="680" fill="url(#bg)"/>
+  <rect width="1920" height="680" fill="url(#grid)"/>
+  <rect width="1920" height="680" fill="url(#glowAmber)"/>
+  <rect width="1920" height="680" fill="url(#glowCrimson)"/>
+  <rect width="1920" height="680" fill="url(#glowCyan)"/>
+
+  <!-- 极简世界线光轨装饰 -->
+  <path d="M -80 490 C 380 420, 620 260, 960 340 C 1320 420, 1580 230, 2000 280" fill="none" stroke="#ff8c32" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M -80 390 C 340 460, 680 390, 960 340 C 1260 290, 1600 410, 2000 350" fill="none" stroke="#3be8e0" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M -80 540 C 420 510, 720 360, 960 340 C 1280 315, 1520 520, 2000 470" fill="none" stroke="#e04f5f" stroke-opacity="0.32" stroke-width="1.5"/>
+
+  <!-- 角落机能准星 -->
+  <g stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.2" fill="none">
+    <path d="M 64 110 L 64 86 L 88 86"/>
+    <path d="M 1856 110 L 1856 86 L 1832 86"/>
+    <path d="M 64 580 L 64 604 L 88 604"/>
+    <path d="M 1856 580 L 1856 604 L 1832 604"/>
+  </g>
+
+  <!-- 占位提示（以后替换成你的二次元横图即可） -->
+  <text x="1830" y="592" text-anchor="end" fill="#ffffff" fill-opacity="0.32" font-family="Consolas, monospace" font-size="14" letter-spacing="2">
+    BANNER SLOT (1920x680) · REPLACE IN params.yml
+  </text>
+</svg>

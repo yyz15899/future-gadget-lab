@@ -1,0 +1,10 @@
+baseURL = 'http://localhost:1313/'
+languageCode = 'zh-CN'
+defaultContentLanguage = 'zh-cn'
+title = '未来道具研究所'
+theme = 'reimu'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

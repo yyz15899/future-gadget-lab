@@ -1,0 +1,18 @@
+<div class="lab-model-card">
+  <model-viewer
+    src="{{ .Get "src" }}"
+    camera-controls
+    disable-zoom
+    auto-rotate
+    rotation-per-second="15deg"
+    shadow-intensity="0.7"
+    camera-orbit="{{ .Get "orbit" | default "0deg 75deg 125%" }}"
+    min-camera-orbit="auto 45deg auto"
+    max-camera-orbit="auto 100deg auto"
+    interaction-prompt="none">
+  </model-viewer>
+  <div class="lab-model-meta">
+    <h4>{{ .Get "title" | default "未命名道具" }}</h4>
+    {{ with .Get "desc" }}<p>{{ . }}</p>{{ end }}
+  </div>
+</div>
